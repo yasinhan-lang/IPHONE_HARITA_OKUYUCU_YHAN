@@ -31,7 +31,7 @@
     <div class="sp-fmts"><span>NCZ</span><span>GML</span><span>DXF</span><span>JSON</span><span>KML</span><span>SHAPE</span></div>
     <div class="sp-user" id="spUser"><span class="sp-hello">Hoş geldiniz</span><b id="spName"></b><i id="spRole"></i></div>
     <div class="sp-dev"><div class="splash-author">Yasin HAN</div><div class="splash-credit">Tasarım ve Geliştirme</div></div>
-    <div class="splash-ver">Sürüm 4.18.43</div>
+    <div class="splash-ver">Sürüm 4.18.44</div>
     <div class="splash-copy">© 2026 Yasin HAN · Tüm hakları saklıdır</div>
   </div>
   <div class="sp-skip">Geçmek için dokunun</div>
@@ -141,6 +141,16 @@
   <button class="sb-x" id="sbX" aria-label="Kartı kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="sb-top"><div class="sb-title" id="sbTitle"></div><div class="sb-sub" id="sbSub"></div></div>
   <div class="sb-btns" id="sbBtns"></div>
+</div>
+
+<div id="apkBlock" class="hidden">
+  <div class="apk-card">
+    <div class="apk-ic">🗑️</div>
+    <div class="apk-title">Kurulum dosyasını silin</div>
+    <div class="apk-text">Uygulamayı kullanabilmek için, indirdiğiniz <b>kurulum dosyasının (APK)</b> silinmesi gerekir. “İzin Ver ve Sil” ile bir kez <b>“Tüm dosyalara erişim”</b> izni verin; kurulum dosyası otomatik silinip uygulama açılır.</div>
+    <button class="btn primary" id="apkDelBtn">İzin Ver ve Sil</button>
+    <button class="btn" id="apkRecheck">Sildim, Kontrol Et</button>
+  </div>
 </div>
 
 <!-- Boş durum -->
@@ -366,6 +376,8 @@
   <div class="off-btns bk-btns"><button class="btn primary" id="btnBackup">Tümünü Yedekle<br><small>(adını siz verin)</small></button><button class="btn" id="btnRestore">Yedekten Çağır<br><small>(.zip seçin)</small></button></div>
   <div class="off-btns bk-btns"><button class="btn mkd-btn" id="btnDupCheck" style="flex:1 1 100%">MÜKERRER KAYIT DENETİMİ</button></div>
   <div class="hint mkd-desc">Tüm yüklü veriler arasında, yanlışlıkla iki kez yüklenmiş (aynı ad + boyut + koordinat sistemi) mükerrer kayıtları bulur. Her gruptan bir kopya korunur; fazlalıkları silebilir veya ayrı bir dosyaya kaydedebilirsiniz.</div>
+  <div class="off-btns bk-btns"><button class="btn mkd-btn" id="btnDupParsel" style="flex:1 1 100%">MÜKERRER ADA / PARSEL DENETİMİ</button></div>
+  <div class="hint mkd-desc">Aynı köy / mahalle içinde aynı ada ve parsel numarasının birden çok kez bulunduğu (çift) kayıtları bulur ve bilgisini listeler.</div>
   <div class="hint">Açık haritaları (Dilim/DOM ve renkleriyle) bir adla saklayıp sonra tek dokunuşla yeniden açabilirsiniz.</div>
   <div class="off-btns bk-btns"><button class="btn" id="btnSetSave">FARKLI KAYDET</button><button class="btn" id="btnSetLoad">KAYITTAN GETİR</button></div>
   <input type="file" id="bkInput" accept=".zip,application/zip" style="display:none">
@@ -383,12 +395,14 @@
   <label class="switch-row"><input type="checkbox" id="optAskCrs" checked><span>Her dosyada sistem ve DOM sorulsun</span></label>
   </div>
   <button class="btn wide" id="btnClearAll">Haritadaki tüm dosyaları kapat</button>
+  <button class="btn wide danger" id="btnWipeAll" style="margin-top:8px">TÜM HARİTALARI KALICI SİL</button>
+  <div class="hint">Yüklü/kayıtlı TÜM harita dosyalarını telefondan KALICI olarak siler (geri alınamaz). Yedeğiniz varsa “Yedekten Çağır” ile geri yükleyebilirsiniz.</div>
   <div class="about">
     <img class="logo-img mid" src="logo.png" alt="BOZOKLU HAN">
     <div class="about-name">Yasin HAN</div>
     <div class="about-credit">Tasarım ve Geliştirme</div>
     <div class="about-ver">BOZOKLUHAN Harita Okuyucu</div>
-    <div class="about-sub">Sürüm 4.18.43</div>
+    <div class="about-sub">Sürüm 4.18.44</div>
     <div class="about-edition">(Özel Sürüm 19.03.1967)</div>
     <div class="copy-text"><b>© 2026 Yasin HAN · Tüm hakları saklıdır.</b> BOZOKLU HAN HARİTA OKUYUCU uygulamasının kaynak kodu, arayüz tasarımı, logosu, adı ve belgeleri dahil tüm mali ve manevi hakları <b>Yasin HAN</b>'a aittir. Uygulama, 5846 sayılı Fikir ve Sanat Eserleri Kanunu'nun 2. maddesi kapsamında korunan bir harita okuyucu programıdır. Yazılı izin alınmadan, kanunun izin verdiği haller dışında çoğaltılması, tema ve arayüzünün değiştirilmesi, kodunun değiştirilmesi, kaynak koda dönüştürülmesi, dağıtılması, satılması veya kiralanması yasaktır; aykırı davranışlar FSEK 68. ve 71. maddeleri uyarınca hukuki ve cezai sorumluluk doğurur.</div>
     <div class="about-small">NCZ çözümleme: cad2geo (GPL-2.0) bulguları · Harita: Leaflet, proj4js · Altlıklar: Esri, OpenStreetMap katkıcıları, OpenTopoMap</div>
